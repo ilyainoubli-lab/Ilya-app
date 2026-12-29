@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="fr"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>ILYA · Cartes de fidélité</title><link rel="manifest" href="manifest.json">
+<title>ILYA · Cartes de fidélité</title><link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="apple-touch-icon.png">
 <style>
 :root{--bg:#0c0f17;--panel:#151a27;--line:#272e40;--text:#f5f6fb;--muted:#9ca6ba;--gold:#d6b477;--accent:#8e7cff}*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 80% 0,#22213c 0,transparent 42%),var(--bg);color:var(--text);font:16px/1.5 Inter,system-ui,sans-serif}.top,main,footer{max-width:1160px;margin:auto;padding:24px}.top{display:flex;align-items:center;gap:20px;border-bottom:1px solid #ffffff12}.brand{font-size:23px;font-weight:800;color:white;text-decoration:none;letter-spacing:2px}.brandmark{display:inline-grid;place-items:center;width:35px;height:35px;background:linear-gradient(135deg,var(--gold),#8e6e3c);color:#17131c;border-radius:11px}.tag,.eyebrow,.fine,.cardhead,.cardfoot{font-size:11px;letter-spacing:1.7px;color:var(--muted)}nav{margin-left:auto}.hero{display:grid;grid-template-columns:1.2fr .8fr;align-items:center;gap:50px;padding:65px 0 75px}.eyebrow{color:var(--gold)}h1{font-size:clamp(40px,6vw,70px);line-height:1.06;margin:15px 0 20px;letter-spacing:-2px}h1 em{font-style:normal;color:var(--gold)}.lead{max-width:590px;color:#bac2d2;font-size:18px}.actions{display:flex;gap:12px;margin:28px 0 12px}button{border:0;border-radius:12px;padding:13px 19px;font-weight:700;cursor:pointer}.primary{background:linear-gradient(135deg,#e2c58e,#b28b50);color:#17131c}.secondary,.ghost{background:#252b3a;color:#fff;border:1px solid #343c50}.full{width:100%}.heroCard{min-height:330px;padding:28px;border-radius:25px;background:linear-gradient(140deg,#27233d,#171b29 60%,#4c3c2d);border:1px solid #bda16a66;box-shadow:0 30px 80px #0006;transform:rotate(2deg)}.cardhead,.cardfoot{display:flex;justify-content:space-between}.chip{font-size:11px;border:1px solid #4c5367;padding:5px 10px;border-radius:20px;color:var(--gold)}.samplelogo{margin:34px 0 8px;color:var(--gold);font-size:45px}.heroCard h2{font-size:31px;line-height:1.1}.cardfoot{margin-top:35px}.panel{max-width:550px;margin:0 auto 45px;padding:25px;background:var(--panel);border:1px solid var(--line);border-radius:20px}.panelhead,.welcome{display:flex;justify-content:space-between;align-items:center}.panel h2{margin:0 0 20px}label{display:block;color:var(--muted);font-size:13px;margin:14px 0}input,select{display:block;width:100%;margin-top:7px;padding:13px;background:#0e121c;color:white;border:1px solid var(--line);border-radius:10px;font:inherit}.welcome{margin:30px 0}.welcome h2{margin:0}.featuregrid{display:grid;grid-template-columns:repeat(3,1fr);gap:15px;margin:30px 0 60px}.featuregrid article,.tile{padding:22px;background:#141927;border:1px solid var(--line);border-radius:17px}.featuregrid p,.tile p{color:var(--muted);font-size:14px}.icon{color:var(--gold);font-size:25px}footer{display:flex;justify-content:space-between;color:var(--muted);border-top:1px solid #ffffff12;font-size:12px}.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);padding:12px 20px;background:#293348;border-radius:12px;display:none;max-width:90vw}.row{display:flex;gap:10px;align-items:center}.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}.tile h3{margin:6px 0}.tile button{margin-top:8px}.qr{word-break:break-all;background:#0b0e15;padding:12px;border-radius:10px;color:var(--gold)}[hidden]{display:none!important}@media(max-width:720px){.hero{grid-template-columns:1fr;padding:40px 0}.heroCard{max-width:420px}.featuregrid{grid-template-columns:1fr}.tag{display:none}.top,main,footer{padding:18px}.actions{flex-wrap:wrap}h1{font-size:48px}}
 
@@ -43,7 +43,11 @@ button{background:#252b3a;color:#fff;border:1px solid #343c50}
 .stamp.on{border:0;background:var(--acc);color:var(--on);font-size:22px}.stamp.gift{border-color:var(--acc);font-size:22px}
 .cust{border-top:1px solid var(--line);padding:12px 0;justify-content:space-between;flex-wrap:wrap}
 #qr{background:#fff;padding:14px;border-radius:12px;width:max-content;margin-bottom:10px}
+.qr-card{background:#fff;padding:12px;border-radius:12px;width:max-content;margin:0 auto}label.check{display:block}label.check input{display:inline;width:auto}summary{cursor:pointer;padding:10px 0;font-weight:700}
 .stamp i{font-style:normal;display:block}
+.warn{color:#e8902a;font-weight:700}[dir=rtl] body{font-family:system-ui,sans-serif}[dir=rtl] h1,[dir=rtl] h2,[dir=rtl] h3,[dir=rtl] p{letter-spacing:0}
+#qr canvas,#qr img{width:200px!important;height:200px!important}
+#qr canvas[style*="none"]{display:none!important}
 </style>
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700&family=Oswald:wght@700&family=Playfair+Display:wght@600&family=Poppins:wght@700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="themes.css">
@@ -55,5 +59,6 @@ button{background:#252b3a;color:#fff;border:1px solid #343c50}
 <main id="app">Chargement…</main>
 <footer><span>ILYA © 2026</span><span>Multi-business loyalty · MVP</span></footer>
 <div id="toast" class="toast" role="status"></div>
+<script src="i18n.js"></script>
 <script src="app.js"></script>
 </body></html>
