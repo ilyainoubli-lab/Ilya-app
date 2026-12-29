@@ -1,0 +1,27 @@
+body.t-barber{--bg:#101113;--card:#1c1d20;--ink:#f5ead2;--text:#f5ead2;--muted:#a9a6a0;--line:#3a3a3f;--acc:#f2b631;--on:#17130a;--banner:#0b0b0c;background:#101113;color:#f5ead2}
+body.t-barber h1,body.t-barber h2,body.t-barber h3{font-family:"Oswald",sans-serif}
+body.t-barber .box{border-radius:10px}
+body.t-barber .banner{height:180px;border-radius:10px;background:#0b0b0c url(art-barber.jpg) center/contain no-repeat;margin-bottom:14px}
+body.t-femme{--bg:#fde9ec;--card:#fff6f7;--ink:#3d1029;--text:#3d1029;--muted:#80566c;--line:#efc6d2;--acc:#b83264;--on:#ffffff;--banner:#fbe3e6;background:#fde9ec;color:#3d1029}
+body.t-femme h1,body.t-femme h2,body.t-femme h3{font-family:"Playfair Display",sans-serif}
+body.t-femme .box{border-radius:18px}
+body.t-femme .banner{height:180px;border-radius:18px;background:#fbe3e6 url(art-femme.jpg) center/contain no-repeat;margin-bottom:14px}
+body.t-ongles{--bg:#ffd9ec;--card:#fff0f8;--ink:#3f0a2b;--text:#3f0a2b;--muted:#84476b;--line:#f7b5d6;--acc:#e5197e;--on:#ffffff;--banner:#fdd3e8;background:#ffd9ec;color:#3f0a2b}
+body.t-ongles h1,body.t-ongles h2,body.t-ongles h3{font-family:"Poppins",sans-serif}
+body.t-ongles .box{border-radius:20px}
+body.t-ongles .banner{height:180px;border-radius:20px;background:#fdd3e8 url(art-ongles.jpg) center/contain no-repeat;margin-bottom:14px}
+body.t-auto{--bg:#dcecff;--card:#f4f9ff;--ink:#06245c;--text:#06245c;--muted:#4a6594;--line:#b5d2f5;--acc:#0b53c4;--on:#ffffff;--banner:#06409c;background:#dcecff;color:#06245c}
+body.t-auto h1,body.t-auto h2,body.t-auto h3{font-family:"Montserrat",sans-serif}
+body.t-auto .box{border-radius:14px}
+body.t-auto .banner{height:180px;border-radius:14px;background:#06409c url(art-auto.jpg) center/contain no-repeat;margin-bottom:14px}
+body.t-barber .top,body.t-femme .top,body.t-ongles .top,body.t-auto .top{background:transparent;position:static;backdrop-filter:none;border:0}
+body.t-barber .brand,body.t-femme .brand,body.t-ongles .brand,body.t-auto .brand{color:var(--ink)}
+body.t-barber .tag,body.t-femme .tag,body.t-ongles .tag,body.t-auto .tag,body.t-barber footer,body.t-femme footer,body.t-ongles footer,body.t-auto footer{display:none}
+body.t-barber .hero,body.t-femme .hero,body.t-ongles .hero,body.t-auto .hero{text-align:center}
+body.t-barber .page .shoplogo,body.t-femme .page .shoplogo,body.t-ongles .page .shoplogo,body.t-auto .page .shoplogo{margin:0 auto 10px}
+body.t-barber button,body.t-femme button,body.t-ongles button,body.t-auto button{background:var(--card);color:var(--ink);border:1px solid var(--line);min-height:46px}
+body.t-barber button.main,body.t-femme button.main,body.t-ongles button.main,body.t-auto button.main{background:var(--acc);color:var(--on);border-color:var(--acc)}
+body.t-barber .page .box button,body.t-femme .page .box button,body.t-ongles .page .box button,body.t-auto .page .box button{width:100%;margin-top:8px}
+body.t-ongles .stamp{border-radius:16px}
+body.t-auto .stamp{border-radius:50% 50% 50% 6%;transform:rotate(135deg)}
+body.t-auto .stamp i{transform:rotate(-135deg)}
