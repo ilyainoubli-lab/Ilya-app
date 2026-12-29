@@ -1,20 +1,93 @@
-let sb=null, currentUser=null, profile=null, shop=null, authMode="signup";
-const $=id=>document.getElementById(id);
-function toast(s){$("toast").textContent=s;$("toast").style.display="block";setTimeout(()=> $("toast").style.display="none",3500)}
-function esc(s=""){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
-function panelAuth(mode){authMode=mode;$("authPanel").hidden=false;$("authTitle").textContent=mode==="signup"?"Créer un compte":"Se connecter";$("signupExtra").hidden=mode!=="signup";$("fullName").required=mode==="signup";$("password").autocomplete=mode==="signup"?"new-password":"current-password";$("authSubmit").textContent=mode==="signup"?"Créer mon compte":"Se connecter"}
-$("goSignup").onclick=()=>panelAuth("signup");$("goLogin").onclick=()=>panelAuth("login");$("closeAuth").onclick=()=> $("authPanel").hidden=true;
-$("authForm").onsubmit=async e=>{e.preventDefault();if(!sb){toast("Configurez config.js avec vos clés Supabase.");return}let email=$("email").value,password=$("password").value;try{if(authMode==="signup"){let {data,error}=await sb.auth.signUp({email,password,options:{emailRedirectTo:location.origin+location.pathname+location.search,data:{full_name:$("fullName").value,account_type:$("accountType").value,shop_name:$("shopName").value.trim(),shop_category:$("shopCategory").value}}});if(error)throw error;if(data.session){currentUser=data.user;if($("accountType").value==="shop"&&$("shopName").value.trim())await createShop($("shopName").value.trim(),$("shopCategory").value);toast("تم التسجيل");await loadSession()}else toast("تم إنشاء الحساب. أكّد بريدك ثم سجّل الدخول.")}else{let {error}=await sb.auth.signInWithPassword({email,password});if(error)throw error;await loadSession()}$("authPanel").hidden=true}catch(err){$("authMessage").textContent=err.message;toast(err.message)}};
-async function createShop(name,category){let {data,error}=await sb.from("shops").insert({owner_id:currentUser.id,name,category}).select().single();if(error)throw error;return data}
-async function loadSession(){let {data:{user}}=await sb.auth.getUser();currentUser=user;if(!user){$("workspace").hidden=true;$("logoutBtn").hidden=true;return}let {data:p}=await sb.from("profiles").select("*").eq("id",user.id).maybeSingle();profile=p;$("workspace").hidden=false;$("logoutBtn").hidden=false;$("welcomeTitle").textContent="Bienvenue"+(p?.full_name?" "+p.full_name:"");$("roleChip").textContent=p?.role==="platform_admin"?"SUPER ADMIN":p?.role==="shop_owner"?"COMMERCE":"CLIENT";$("clientArea").innerHTML="";$("shopArea").innerHTML="";$("adminArea").innerHTML="";if(p?.role==="platform_admin")await renderAdmin();else if(p?.role==="shop_owner")await renderShop();else{await joinPending();await renderClient()}}
-async function joinPending(){let id=localStorage.getItem("ilyaJoin");if(!id)return;let {error}=await sb.from("loyalty_cards").upsert({shop_id:id,customer_id:currentUser.id},{onConflict:"shop_id,customer_id",ignoreDuplicates:true});if(error)return toast(error.message);localStorage.removeItem("ilyaJoin");toast("Carte ajoutée !")}
-async function renderClient(){let {data:cards}=await sb.from("loyalty_cards").select("*,shops(name,logo_url,brand_color,category)").eq("customer_id",currentUser.id);let {data:shops}=await sb.from("shops").select("id,name,category,logo_url,brand_color").eq("status","active");$("clientArea").innerHTML=`<h3>Mes cartes de fidélité</h3><div class="tiles">${(cards||[]).map(c=>`<div class="tile" style="border-top:3px solid ${esc(c.shops?.brand_color||"#d6b477")}"><h3>${esc(c.shops?.name)}</h3><p>${esc(c.shops?.category)} · ${c.points||0} points · ${c.visits||0} visites</p></div>`).join("")||'<p class="fine">Pas encore de carte. Scannez le QR d’un commerce pour le rejoindre.</p>'}</div><h3>Commerces participants</h3><div class="tiles">${(shops||[]).map(s=>`<div class="tile"><h3>${esc(s.name)}</h3><p>${esc(s.category)}</p><button class="secondary" onclick="joinShop('${s.id}')">Rejoindre / créer ma carte</button></div>`).join("")||'<p>Les commerces apparaîtront ici.</p>'}</div>`}
-window.joinShop=async id=>{let {error}=await sb.from("loyalty_cards").upsert({shop_id:id,customer_id:currentUser.id},{onConflict:"shop_id,customer_id",ignoreDuplicates:true});if(error)toast(error.message);else{toast("Carte ajoutée !");await renderClient()}}
-async function renderShop(){let {data:members}=await sb.from("shop_members").select("shop_id").eq("user_id",currentUser.id);let ids=(members||[]).map(x=>x.shop_id);let {data:shops}=await sb.from("shops").select("*").in("id",ids);shop=shops?.[0];if(!shop){$("shopArea").innerHTML='<div class="tile"><h3>Créer votre commerce</h3><form id="newShop"><label>Nom<input id="newShopName" required></label><label>Secteur<select id="newShopCat"><option>Onglerie</option><option>Coiffure femmes</option><option>Barber / Coiffure hommes</option><option>Lavage auto</option><option>Autre</option></select></label><button class="primary">Créer · 60 jours gratuits</button></form></div>'; let meta=currentUser.user_metadata||{};if(meta.shop_name)$("newShopName").value=meta.shop_name;if(meta.shop_category)$("newShopCat").value=meta.shop_category;$("newShop").onsubmit=async e=>{e.preventDefault();try{await createShop($("newShopName").value,$("newShopCat").value);await renderShop()}catch(x){toast(x.message)}};return}
-let expired=new Date(shop.trial_ends_at)<new Date()&&shop.subscription_status!=="active";let {count}=await sb.from("loyalty_cards").select("*",{count:"exact",head:true}).eq("shop_id",shop.id);$("shopArea").innerHTML=`<div class="tile" style="border-top:4px solid ${esc(shop.brand_color)}"><div class="row"><h2>${esc(shop.name)}</h2><span class="chip">${expired?"ESSAI TERMINÉ":"ESSAI GRATUIT"}</span></div><p>${esc(shop.category)} · ${count||0} cartes clients</p><p>Essai jusqu’au : ${new Date(shop.trial_ends_at).toLocaleDateString()}</p><label>Couleur de marque<input type="color" id="brandColor" value="${esc(shop.brand_color||"#d6b477")}"></label><label>Logo (URL image)<input id="logoUrl" value="${esc(shop.logo_url||"")}" placeholder="https://..."></label><button class="secondary" id="saveBrand">Enregistrer l’identité</button><h3>QR d’inscription</h3><div id="qrBox" style="background:#fff;padding:14px;border-radius:12px;width:max-content;margin:0 0 12px"></div><div class="qr">${location.origin+location.pathname}?join=${shop.id}</div><button class="secondary" id="qrLink">Copier le lien QR</button><h3>Clients et fidélité</h3><div id="customerList">Chargement…</div></div>`;if(window.QRCode)new QRCode($("qrBox"),{text:location.origin+location.pathname+"?join="+shop.id,width:200,height:200});$("saveBrand").onclick=async()=>{let {error}=await sb.from("shops").update({brand_color:$("brandColor").value,logo_url:$("logoUrl").value}).eq("id",shop.id);if(error)toast(error.message);else toast("Identité enregistrée")};$("qrLink").onclick=()=>navigator.clipboard.writeText(location.origin+location.pathname+"?join="+shop.id).then(()=>toast("Lien copié"));await renderShopCustomers()}
-async function renderShopCustomers(){let {data:cards}=await sb.from("loyalty_cards").select("id,customer_id,points,visits,profiles:customer_id(full_name)").eq("shop_id",shop.id);$("customerList").innerHTML=(cards||[]).map(c=>`<div class="row"><span>${esc(c.customer_id.slice(0,8))} · ${c.points} pts / ${c.visits} visites</span><button class="secondary" onclick="addVisit('${c.id}')">+ Visite / points</button></div>`).join("")||"Aucun client pour le moment."}
-window.addVisit=async id=>{let {error}=await sb.rpc("add_visit",{card_id:id});if(error)return toast(error.message);toast("Visite enregistrée + 1 point");await renderShopCustomers()}
-async function renderAdmin(){let {data:shops}=await sb.from("shops").select("*").order("created_at",{ascending:false});$("adminArea").innerHTML=`<h3>Administration globale</h3><div class="tiles">${(shops||[]).map(s=>`<div class="tile"><h3>${esc(s.name)}</h3><p>${esc(s.category)} · ${s.subscription_status} · ${s.status}</p><p>Trial: ${new Date(s.trial_ends_at).toLocaleDateString()}</p><button class="secondary" onclick="setShopStatus('${s.id}','active')">Activer</button> <button class="secondary" onclick="setShopStatus('${s.id}','suspended')">Suspendre</button></div>`).join("")}</div>`}
-window.setShopStatus=async(id,status)=>{let {error}=await sb.rpc("admin_set_shop_status",{target_shop:id,new_status:status});if(error)toast(error.message);else{toast("Statut modifié");await renderAdmin()}}
-$("logoutBtn").onclick=async()=>{await sb.auth.signOut();currentUser=null;profile=null;$("workspace").hidden=true;$("logoutBtn").hidden=true;toast("Déconnexion")};
-(async()=>{if(window.ILYA_CONFIG?.SUPABASE_URL?.includes("YOUR-PROJECT")){toast("Configurez config.js pour connecter Supabase");return}try{sb=window.supabase.createClient(ILYA_CONFIG.SUPABASE_URL,ILYA_CONFIG.SUPABASE_ANON_KEY);let join=new URLSearchParams(location.search).get("join");if(join)localStorage.setItem("ilyaJoin",join);await loadSession();if(join&&!currentUser)panelAuth("signup")}catch(e){console.error(e);toast("Connexion impossible à Supabase")}})();
+const sb=window.supabase.createClient(ILYA_CONFIG.SUPABASE_URL,ILYA_CONFIG.SUPABASE_ANON_KEY);
+const $=id=>document.getElementById(id), app=$("app");
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const joinId=new URLSearchParams(location.search).get("join");
+const CATS=["Onglerie","Coiffure femmes","Barber / Coiffure hommes","Lavage auto","Autre"];
+const THEMES={noir:"Noir élégant",ivoire:"Ivoire doux",vif:"Couleur vive"};
+let user=null,profile=null,mode=joinId?"signup":"login";
+function toast(t){$("toast").textContent=t;$("toast").style.display="block";clearTimeout(toast.t);toast.t=setTimeout(()=>$("toast").style.display="none",4000)}
+const options=(list,sel)=>list.map(([v,l])=>`<option value="${esc(v)}"${v===sel?" selected":""}>${esc(l)}</option>`).join("");
+function theme(s){const r=document.body.style;document.body.className=s?"t-"+s.template:"";const c=/^#[0-9a-f]{6}$/i.test(s?.brand_color)?s.brand_color:null;
+ if(!c){r.removeProperty("--acc");r.removeProperty("--on");return}
+ const [R,G,B]=[1,3,5].map(i=>parseInt(c.slice(i,i+2),16));r.setProperty("--acc",c);r.setProperty("--on",R*.3+G*.59+B*.11>150?"#1d1730":"#fff")}
+const logo=s=>s.logo_url?`<img class="shoplogo" src="${esc(s.logo_url)}" alt="">`:"";
+function stamps(points,s){const n=s.reward_threshold;return `<div class="stamps">${Array.from({length:n},(_,i)=>i<points?'<span class="stamp on">✓</span>':i===n-1?'<span class="stamp gift">🎁</span>':`<span class="stamp">${i+1}</span>`).join("")}</div><p>${points>=n?"🎉 Cadeau disponible : <b>"+esc(s.reward_title)+"</b>. Montrez cette carte au commerce.":`Encore ${n-points} visite(s) pour : <b>${esc(s.reward_title)}</b>`}</p>`}
+const cardBox=(s,points)=>`<section class="box">${logo(s)}<h2>${esc(s.name)}</h2>${stamps(points,s)}</section>`;
+
+function authForm(shop){
+ const signup=mode==="signup";
+ return `<form class="box" id="auth"><h2>${signup?(shop?"Créez votre carte":"Créez votre espace commerce"):"Connexion"}</h2>
+ ${signup?`<label>Nom complet<input id="name" required autocomplete="name"></label>`:""}
+ ${signup&&!shop?`<label>Nom du commerce<input id="shopName" required></label><label>Secteur<select id="cat">${options(CATS.map(c=>[c,c]))}</select></label>`:""}
+ <label>Email<input id="email" type="email" required autocomplete="email"></label>
+ <label>Mot de passe<input id="pass" type="password" required minlength="8" autocomplete="${signup?"new-password":"current-password"}"></label>
+ <button class="main">${signup?(shop?"Obtenir ma carte":"Commencer le mois gratuit"):"Se connecter"}</button>
+ <button type="button" id="switch">${signup?"J’ai déjà un compte":"Créer un compte"}</button></form>`}
+function bindAuth(){
+ $("switch").onclick=()=>{mode=mode==="signup"?"login":"signup";render()};
+ $("auth").onsubmit=async e=>{e.preventDefault();const email=$("email").value,password=$("pass").value;
+  if(mode==="login"){const {error}=await sb.auth.signInWithPassword({email,password});if(error)return toast(error.message);return render()}
+  const data={full_name:$("name").value.trim(),account_type:joinId?"customer":"shop",shop_name:$("shopName")?.value.trim(),shop_category:$("cat")?.value};
+  const r=await sb.auth.signUp({email,password,options:{emailRedirectTo:location.href.split("#")[0],data}});
+  if(r.error)return toast(r.error.message);
+  if(r.data.session)return render();
+  app.innerHTML='<section class="box"><h2>Vérifiez votre email</h2><p>Ouvrez le lien reçu pour activer votre compte (pensez aux spams).</p></section>'}}
+
+async function render(){
+ const {data:{session}}=await sb.auth.getSession();user=session?.user||null;$("out").hidden=!user;profile=null;
+ if(user)({data:profile}=await sb.from("profiles").select("*").eq("id",user.id).maybeSingle());
+ if(joinId)return shopPage();
+ theme(null);
+ if(!user){app.innerHTML=`<div class="hero"><h1>La carte de fidélité de votre commerce, sur le téléphone de vos clients.</h1><p class="muted">Votre page, vos couleurs, votre QR. Un mois gratuit.</p></div>${authForm(null)}`;return bindAuth()}
+ if(profile?.role==="platform_admin")return admin();
+ if(profile?.role==="shop_owner")return dashboard();
+ return myCards()}
+
+async function shopPage(){
+ const {data:s}=await sb.from("shops").select("*").eq("id",joinId).eq("status","active").maybeSingle();
+ if(!s){app.innerHTML='<section class="box"><h2>Commerce introuvable</h2><p>Demandez un nouveau QR code au commerce.</p></section>';return}
+ theme(s);const head=`<div class="hero">${logo(s)}<h1>${esc(s.name)}</h1><p class="muted">${esc(s.category)}</p></div>`;
+ if(!user){app.innerHTML=head+`<section class="box">${stamps(0,s)}</section>`+authForm(s);return bindAuth()}
+ if(profile?.role!=="customer"){app.innerHTML=head+`<section class="box"><p class="muted">Aperçu : voici la carte vue par vos clients.</p>${stamps(0,s)}</section>`;return}
+ const {error}=await sb.from("loyalty_cards").upsert({shop_id:s.id,customer_id:user.id},{onConflict:"shop_id,customer_id",ignoreDuplicates:true});
+ if(error)toast(error.message);
+ const {data:c}=await sb.from("loyalty_cards").select("points").eq("shop_id",s.id).eq("customer_id",user.id).maybeSingle();
+ app.innerHTML=head+`<section class="box">${stamps(c?.points||0,s)}</section><button id="refresh">Actualiser</button>`;$("refresh").onclick=render}
+
+async function myCards(){
+ const {data}=await sb.from("loyalty_cards").select("points,shops(*)").eq("customer_id",user.id);
+ app.innerHTML="<h2>Mes cartes</h2>"+((data||[]).filter(c=>c.shops).map(c=>cardBox(c.shops,c.points)).join("")||'<p>Scannez le QR code d’un commerce pour obtenir votre première carte.</p>')}
+
+async function dashboard(){
+ const {data:list,error}=await sb.from("shops").select("*").eq("owner_id",user.id).limit(1);
+ if(error)return toast(error.message);
+ const s=list[0];
+ if(!s){const m=user.user_metadata||{};
+  app.innerHTML=`<form class="box" id="new"><h2>Créer votre commerce</h2><label>Nom<input id="n" required value="${esc(m.shop_name)}"></label><label>Secteur<select id="c">${options(CATS.map(c=>[c,c]),m.shop_category)}</select></label><button class="main">Créer mon commerce</button></form>`;
+  $("new").onsubmit=async e=>{e.preventDefault();const {error}=await sb.from("shops").insert({owner_id:user.id,name:$("n").value.trim(),category:$("c").value});if(error)return toast(error.message);render()};return}
+ const days=Math.ceil((new Date(s.trial_ends_at)-Date.now())/864e5);
+ const state=s.status!=="active"?"Commerce suspendu":s.subscription_status==="active"?"Abonnement actif":s.subscription_status==="trial"&&days>0?`Essai gratuit : ${days} jour(s) restants`:"Abonnement expiré";
+ const url=location.origin+location.pathname+"?join="+s.id;
+ const {data:cust}=await sb.rpc("shop_customers",{target_shop:s.id});
+ app.innerHTML=`<h2>${esc(s.name)}</h2><p class="muted">${state}</p>
+ <section class="box"><h3>Votre QR code</h3><div id="qr"></div><button id="copy">Copier le lien</button> <a href="${esc(url)}" target="_blank"><button>Voir ma page</button></a></section>
+ <section class="box"><h3>Clients (${cust?.length||0})</h3>${(cust||[]).map(c=>`<div class="cust row"><span><b>${esc(c.full_name||"Client")}</b><br><span class="muted">${c.points}/${s.reward_threshold} · ${c.visits} visite(s)</span></span><span><button class="main" data-add="${c.card_id}">+1 visite</button> ${c.points>=s.reward_threshold?`<button data-gift="${c.card_id}">Offrir le cadeau</button>`:""}</span></div>`).join("")||'<p class="muted">Affichez votre QR en caisse pour accueillir vos premiers clients.</p>'}</section>
+ <form class="box" id="brand"><h3>Mon design</h3><label>Modèle de page<select id="tpl">${options(Object.entries(THEMES),s.template)}</select></label><label>Couleur<input type="color" id="color" value="${esc(s.brand_color)}"></label><label>Logo (PNG, JPG ou WebP, 1 Mo max)<input type="file" id="file" accept="image/png,image/jpeg,image/webp"></label><label>Visites pour obtenir le cadeau<input type="number" id="need" min="2" max="30" value="${s.reward_threshold}" required></label><label>Cadeau<input id="gift" maxlength="60" value="${esc(s.reward_title)}" required></label><button class="main">Enregistrer</button></form>`;
+ if(window.QRCode)new QRCode($("qr"),{text:url,width:200,height:200});
+ $("copy").onclick=()=>navigator.clipboard.writeText(url).then(()=>toast("Lien copié"));
+ const act=(sel,fn,msg)=>app.querySelectorAll(sel).forEach(b=>b.onclick=async()=>{b.disabled=true;const {error}=await sb.rpc(fn,{card_id:b.dataset.add||b.dataset.gift});if(error){b.disabled=false;return toast(error.message)}toast(msg);dashboard()});
+ act("[data-add]","add_visit","Visite ajoutée");act("[data-gift]","redeem_reward","Cadeau offert");
+ $("brand").onsubmit=async e=>{e.preventDefault();const v={template:$("tpl").value,brand_color:$("color").value,reward_threshold:+$("need").value,reward_title:$("gift").value.trim()};
+  const f=$("file").files[0];
+  if(f){const path=`${s.id}/${Date.now()}`;const up=await sb.storage.from("logos").upload(path,f,{contentType:f.type});if(up.error)return toast(up.error.message);v.logo_url=sb.storage.from("logos").getPublicUrl(path).data.publicUrl}
+  const {data,error}=await sb.from("shops").update(v).eq("id",s.id).select("id");
+  if(error||!data.length)return toast(error?.message||"Modification refusée : abonnement expiré");toast("Design enregistré");dashboard()}}
+
+async function admin(){
+ const {data,error}=await sb.from("shops").select("*").order("created_at",{ascending:false});
+ if(error)return toast(error.message);
+ app.innerHTML=`<h2>Tous les commerces (${data.length})</h2>`+(data.map(s=>`<section class="box"><h3>${esc(s.name)}</h3><p class="muted">${esc(s.category)}<br>Statut : ${s.status} · Abonnement : ${s.subscription_status}<br>Fin d’essai : ${new Date(s.trial_ends_at).toLocaleDateString("fr-FR")}</p><button data-f="admin_set_shop_status" data-v="${s.status==="active"?"suspended":"active"}" data-id="${s.id}">${s.status==="active"?"Suspendre":"Réactiver"}</button> <button class="main" data-f="admin_set_subscription" data-v="${s.subscription_status==="active"?"expired":"active"}" data-id="${s.id}">${s.subscription_status==="active"?"Arrêter l’abonnement":"Activer l’abonnement"}</button> <a href="?join=${s.id}" target="_blank"><button>Voir la page</button></a></section>`).join("")||"<p>Aucun commerce inscrit pour le moment.</p>");
+ app.querySelectorAll("[data-f]").forEach(b=>b.onclick=async()=>{const {error}=await sb.rpc(b.dataset.f,{target_shop:b.dataset.id,new_status:b.dataset.v});if(error)return toast(error.message);admin()})}
+
+$("out").onclick=async()=>{await sb.auth.signOut();mode=joinId?"signup":"login";render()};
+render().catch(e=>{console.error(e);app.textContent="Connexion impossible. Rechargez la page."});

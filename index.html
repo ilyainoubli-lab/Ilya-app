@@ -1,41 +1,39 @@
 <!doctype html>
-<html lang="fr">
-<head>
+<html lang="fr"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#10131d"><title>ILYA — Loyalty for every business</title>
-<link rel="manifest" href="manifest.json"><style>
-:root{--bg:#0c0f17;--panel:#151a27;--line:#272e40;--text:#f5f6fb;--muted:#9ca6ba;--gold:#d6b477;--accent:#8e7cff}*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 80% 0,#22213c 0,transparent 42%),var(--bg);color:var(--text);font:16px/1.5 Inter,system-ui,sans-serif}.top,main,footer{max-width:1160px;margin:auto;padding:24px}.top{display:flex;align-items:center;gap:20px;border-bottom:1px solid #ffffff12}.brand{font-size:23px;font-weight:800;color:white;text-decoration:none;letter-spacing:2px}.brandmark{display:inline-grid;place-items:center;width:35px;height:35px;background:linear-gradient(135deg,var(--gold),#8e6e3c);color:#17131c;border-radius:11px}.tag,.eyebrow,.fine,.cardhead,.cardfoot{font-size:11px;letter-spacing:1.7px;color:var(--muted)}nav{margin-left:auto}.hero{display:grid;grid-template-columns:1.2fr .8fr;align-items:center;gap:50px;padding:65px 0 75px}.eyebrow{color:var(--gold)}h1{font-size:clamp(40px,6vw,70px);line-height:1.06;margin:15px 0 20px;letter-spacing:-2px}h1 em{font-style:normal;color:var(--gold)}.lead{max-width:590px;color:#bac2d2;font-size:18px}.actions{display:flex;gap:12px;margin:28px 0 12px}button{border:0;border-radius:12px;padding:13px 19px;font-weight:700;cursor:pointer}.primary{background:linear-gradient(135deg,#e2c58e,#b28b50);color:#17131c}.secondary,.ghost{background:#252b3a;color:#fff;border:1px solid #343c50}.full{width:100%}.heroCard{min-height:330px;padding:28px;border-radius:25px;background:linear-gradient(140deg,#27233d,#171b29 60%,#4c3c2d);border:1px solid #bda16a66;box-shadow:0 30px 80px #0006;transform:rotate(2deg)}.cardhead,.cardfoot{display:flex;justify-content:space-between}.chip{font-size:11px;border:1px solid #4c5367;padding:5px 10px;border-radius:20px;color:var(--gold)}.samplelogo{margin:34px 0 8px;color:var(--gold);font-size:45px}.heroCard h2{font-size:31px;line-height:1.1}.cardfoot{margin-top:35px}.panel{max-width:550px;margin:0 auto 45px;padding:25px;background:var(--panel);border:1px solid var(--line);border-radius:20px}.panelhead,.welcome{display:flex;justify-content:space-between;align-items:center}.panel h2{margin:0 0 20px}label{display:block;color:var(--muted);font-size:13px;margin:14px 0}input,select{display:block;width:100%;margin-top:7px;padding:13px;background:#0e121c;color:white;border:1px solid var(--line);border-radius:10px;font:inherit}.welcome{margin:30px 0}.welcome h2{margin:0}.featuregrid{display:grid;grid-template-columns:repeat(3,1fr);gap:15px;margin:30px 0 60px}.featuregrid article,.tile{padding:22px;background:#141927;border:1px solid var(--line);border-radius:17px}.featuregrid p,.tile p{color:var(--muted);font-size:14px}.icon{color:var(--gold);font-size:25px}footer{display:flex;justify-content:space-between;color:var(--muted);border-top:1px solid #ffffff12;font-size:12px}.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);padding:12px 20px;background:#293348;border-radius:12px;display:none;max-width:90vw}.row{display:flex;gap:10px;align-items:center}.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}.tile h3{margin:6px 0}.tile button{margin-top:8px}.qr{word-break:break-all;background:#0b0e15;padding:12px;border-radius:10px;color:var(--gold)}[hidden]{display:none!important}@media(max-width:720px){.hero{grid-template-columns:1fr;padding:40px 0}.heroCard{max-width:420px}.featuregrid{grid-template-columns:1fr}.tag{display:none}.top,main,footer{padding:18px}.actions{flex-wrap:wrap}h1{font-size:48px}}
-
-:root{color-scheme:dark}
-body{min-height:100vh;background:radial-gradient(circle at 15% 15%,#28213d 0,transparent 32%),radial-gradient(circle at 90% 45%,#192d3a 0,transparent 28%),#0b0e15}
-.top{position:sticky;top:0;z-index:5;background:#0b0e15d9;backdrop-filter:blur(18px)}
-.brand{display:flex;align-items:center;gap:10px}
-.hero{min-height:65vh}
-.heroCard{position:relative;overflow:hidden;backdrop-filter:blur(12px);box-shadow:0 30px 90px #0008,inset 0 1px #ffffff20}
-.heroCard:before{content:"";position:absolute;width:220px;height:220px;border-radius:50%;right:-70px;top:-80px;background:#d6b47720;filter:blur(5px)}
-.samplelogo{width:76px;height:76px;display:grid;place-items:center;border:1px solid #d6b47780;border-radius:22px;background:#d6b47712}
-.featuregrid article{transition:transform .2s,border-color .2s,background .2s}
-.featuregrid article:hover,.tile:hover{transform:translateY(-3px);border-color:#d6b47770;background:#1a2030}
-button{transition:transform .15s,filter .15s}
-button:hover{filter:brightness(1.08);transform:translateY(-1px)}
-button:active{transform:scale(.98)}
-input:focus,select:focus{outline:2px solid #8e7cff70;border-color:#8e7cff}
-.panel{box-shadow:0 24px 70px #0005}
-.fine{letter-spacing:.3px}
-@media(max-width:720px){.hero{min-height:unset}.heroCard{transform:none}.lead{font-size:16px}}
-
+<title>ILYA · Cartes de fidélité</title><link rel="manifest" href="manifest.json">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700&family=Figtree:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f3f2f7;--card:#fff;--ink:#231942;--muted:#675f80;--line:#dcd8e8;--acc:#f2a93b;--on:#231942}
+body.t-noir{--bg:#14111c;--card:#201b2d;--ink:#f6f3ff;--muted:#aaa3bd;--line:#362f49}
+body.t-ivoire{--bg:#fbf8f1;--card:#fff;--ink:#2b2620;--muted:#756d62;--line:#e6ded0}
+body.t-vif{--bg:var(--acc);--card:#fff;--ink:#1d1730;--muted:#5f5875;--line:#e3dfee}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Figtree,system-ui,sans-serif}
+header,main{max-width:680px;margin:auto;padding:16px 18px}header{display:flex;justify-content:space-between;align-items:center}
+h1,h2,h3,.logo{font-family:'Bricolage Grotesque',system-ui,sans-serif;line-height:1.1;margin:0 0 10px}h1{font-size:clamp(34px,9vw,52px)}h2{font-size:25px}.logo{font-size:24px;margin:0}
+p{margin:0 0 12px}.muted{color:var(--muted);font-size:14px}
+body.t-vif header,body.t-vif .hero{color:var(--on)}body.t-vif .hero .muted{color:var(--on)}
+.box{background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:18px;padding:18px;margin:14px 0}
+button{font:600 15px Figtree,system-ui,sans-serif;border-radius:12px;padding:12px 16px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+button.main{background:var(--acc);color:var(--on);border-color:var(--acc)}body.t-vif button.main{background:#1d1730;color:#fff;border-color:#1d1730}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+label{display:block;font-size:14px;margin:10px 0}input,select{display:block;width:100%;margin-top:5px;padding:12px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);font:inherit}input[type=color]{height:46px;padding:4px}
+.row{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.shoplogo{width:72px;height:72px;border-radius:20px;object-fit:cover;background:var(--card);display:block;margin-bottom:12px}
+.stamps{display:grid;grid-template-columns:repeat(5,1fr);gap:9px;margin:14px 0}
+.stamp{aspect-ratio:1;border-radius:50%;border:2px dashed var(--line);display:grid;place-items:center;font-weight:600;color:var(--muted)}
+.stamp.on{border:0;background:var(--acc);color:var(--on);transform:rotate(-8deg);font-size:22px}
+.stamp.gift{border-color:var(--acc);font-size:22px}
+.cust{border-top:1px solid var(--line);padding:12px 0}
+#qr{background:#fff;padding:14px;border-radius:12px;width:max-content;margin-bottom:10px}
+#toast{position:fixed;left:16px;right:16px;bottom:16px;max-width:420px;margin:auto;background:#231942;color:#fff;padding:13px;border-radius:12px;display:none}
 </style>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
 <script src="config.js"></script>
-</head>
-<body>
-<header class="top"><a class="brand" href="#"><span class="brandmark">I</span> ILYA</a><span class="tag">SMART LOYALTY PLATFORM</span><nav><button class="ghost" id="logoutBtn" hidden>Déconnexion</button></nav></header>
-<main>
-<section class="hero"><div><p class="eyebrow">UNE SEULE PLATEFORME · TOUS LES COMMERCES</p><h1>La fidélité devient<br><em>une expérience.</em></h1><p class="lead">Onglerie, coiffure femmes, barber et lavage auto. Chaque commerce garde son identité, ses clients et sa carte de fidélité.</p><div class="actions"><button class="primary" id="goSignup">Créer un compte</button><button class="secondary" id="goLogin">Se connecter</button></div><p class="fine">60 jours d’essai gratuit pour chaque nouveau commerce.</p></div><div class="heroCard"><div class="cardhead"><span>ILYA MEMBER</span><span class="chip">DIGITAL</span></div><div class="samplelogo">✦</div><h2>Votre fidélité,<br>vos avantages.</h2><div class="cardfoot"><span>LOYALTY CARD</span><span>•••• 2048</span></div></div></section>
-<section class="auth panel" id="authPanel" hidden><div class="panelhead"><h2 id="authTitle">Créer un compte</h2><button class="ghost" id="closeAuth">✕</button></div><form id="authForm"><label>Nom complet<input id="fullName" autocomplete="name" placeholder="Votre nom"></label><label>Email<input id="email" type="email" required autocomplete="email"></label><label>Mot de passe<input id="password" type="password" required minlength="8" autocomplete="new-password"></label><div id="signupExtra"><label>Type de compte<select id="accountType"><option value="customer">Client</option><option value="shop">Commerce / Salon</option></select></label><label>Nom du commerce (si compte commerce)<input id="shopName" placeholder="Mon salon"></label><label>Secteur<select id="shopCategory"><option>Onglerie</option><option>Coiffure femmes</option><option>Barber / Coiffure hommes</option><option>Lavage auto</option><option>Autre</option></select></label></div><button class="primary full" type="submit" id="authSubmit">Créer mon compte</button><p class="fine" id="authMessage"></p></form></section>
-<section id="workspace" hidden><div class="welcome"><div><p class="eyebrow">ESPACE PERSONNEL</p><h2 id="welcomeTitle">Bienvenue</h2></div><span class="chip" id="roleChip">CLIENT</span></div><div id="clientArea"></div><div id="shopArea"></div><div id="adminArea"></div></section>
-<section class="featuregrid"><article><span class="icon">▦</span><h3>QR unique par commerce</h3><p>Le client scanne le QR du lieu et rejoint sa carte de fidélité.</p></article><article><span class="icon">✦</span><h3>Identité personnalisée</h3><p>Logo, couleurs et récompenses configurés par chaque commerce.</p></article><article><span class="icon">↗</span><h3>Retour des clients</h3><p>Historique des visites, offres et rappels ciblés avec consentement.</p></article></section>
-</main><footer><span>ILYA © 2026</span><span>Multi-business loyalty · MVP</span></footer>
-<div class="toast" id="toast"></div><script src="app.js"></script>
+</head><body>
+<header><p class="logo">ILYA</p><button id="out" hidden>Déconnexion</button></header>
+<main id="app">Chargement…</main>
+<div id="toast" role="status"></div>
+<script src="app.js"></script>
 </body></html>

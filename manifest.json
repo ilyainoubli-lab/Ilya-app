@@ -1,9 +1,1 @@
-{
-  "name": "ILYA Loyalty Platform",
-  "short_name": "ILYA",
-  "start_url": "./",
-  "display": "standalone",
-  "background_color": "#0c0f17",
-  "theme_color": "#10131d",
-  "icons": []
-}
+{"name":"ILYA","short_name":"ILYA","start_url":"./","display":"standalone","background_color":"#f3f2f7","theme_color":"#231942","icons":[]}
