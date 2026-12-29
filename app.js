@@ -5,6 +5,8 @@ const joinId=new URLSearchParams(location.search).get("join");
 const CATS=["Onglerie","Coiffure femmes","Barber / Coiffure hommes","Lavage auto","Autre"];
 const THEMES={noir:"Noir élégant",ivoire:"Ivoire doux",vif:"Couleur vive"};
 let user=null,profile=null,mode=joinId?"signup":"login";
+const HOME=`<section class="hero"><div><p class="eyebrow">UNE SEULE PLATEFORME · TOUS LES COMMERCES</p><h1>La fidélité devient<br><em>une expérience.</em></h1><p class="lead">Onglerie, coiffure femmes, barber et lavage auto. Chaque commerce garde son identité, ses clients et sa carte de fidélité.</p><div class="actions"><button class="primary" id="goSignup">Créer un compte</button><button class="secondary" id="goLogin">Se connecter</button></div><p class="fine">30 jours d’essai gratuit pour chaque nouveau commerce.</p></div><div class="heroCard"><div class="cardhead"><span>ILYA MEMBER</span><span class="chip">DIGITAL</span></div><div class="samplelogo">✦</div><h2>Votre fidélité,<br>vos avantages.</h2><div class="cardfoot"><span>LOYALTY CARD</span><span>•••• 2048</span></div></div></section>`;
+const FEATURES=`<section class="featuregrid"><article><span class="icon">▦</span><h3>QR unique par commerce</h3><p>Le client scanne le QR du lieu et rejoint sa carte de fidélité.</p></article><article><span class="icon">✦</span><h3>Identité personnalisée</h3><p>Logo, couleurs et récompenses configurés par chaque commerce.</p></article><article><span class="icon">↗</span><h3>Retour des clients</h3><p>Historique des visites, offres et rappels ciblés avec consentement.</p></article></section>`;
 function toast(t){$("toast").textContent=t;$("toast").style.display="block";clearTimeout(toast.t);toast.t=setTimeout(()=>$("toast").style.display="none",4000)}
 const options=(list,sel)=>list.map(([v,l])=>`<option value="${esc(v)}"${v===sel?" selected":""}>${esc(l)}</option>`).join("");
 function theme(s){const r=document.body.style;document.body.className=s?"t-"+s.template:"";const c=/^#[0-9a-f]{6}$/i.test(s?.brand_color)?s.brand_color:null;
@@ -34,11 +36,14 @@ function bindAuth(){
   app.innerHTML='<section class="box"><h2>Vérifiez votre email</h2><p>Ouvrez le lien reçu pour activer votre compte (pensez aux spams).</p></section>'}}
 
 async function render(){
+ app.className="";
  const {data:{session}}=await sb.auth.getSession();user=session?.user||null;$("out").hidden=!user;profile=null;
  if(user)({data:profile}=await sb.from("profiles").select("*").eq("id",user.id).maybeSingle());
- if(joinId)return shopPage();
+ if(joinId){app.className="page";return shopPage()}
  theme(null);
- if(!user){app.innerHTML=`<div class="hero"><h1>La carte de fidélité de votre commerce, sur le téléphone de vos clients.</h1><p class="muted">Votre page, vos couleurs, votre QR. Un mois gratuit.</p></div>${authForm(null)}`;return bindAuth()}
+ if(!user){app.innerHTML=HOME+`<div id="authZone"></div>`+FEATURES;
+  const open=m=>{mode=m;$("authZone").innerHTML=authForm(null);bindAuth();$("switch").onclick=()=>open(mode==="signup"?"login":"signup");$("authZone").scrollIntoView({behavior:"smooth"})};
+  $("goSignup").onclick=()=>open("signup");$("goLogin").onclick=()=>open("login");return}
  if(profile?.role==="platform_admin")return admin();
  if(profile?.role==="shop_owner")return dashboard();
  return myCards()}
