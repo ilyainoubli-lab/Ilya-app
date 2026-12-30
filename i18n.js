@@ -1,5 +1,31 @@
 (()=>{
-const D=`Application sur votre téléphone|التطبيق على هاتفك
+const D=`Rappels et notifications aux clients|التذكيرات والإشعارات للحرفاء
+Modèles, couleurs et logo|القوالب والألوان والشعار
+Affiche QR à imprimer|ملصق QR للطباعة
+Mon offre|باقتي
+Offre actuelle :|الباقة الحالية:
+Essai gratuit|الفترة المجانية
+Aucune|لا شيء
+Complet|كاملة
+Notifications|الإشعارات
+Cartes, visites et QR inclus|البطاقات والزيارات ورمز QR متضمنة
+Demande envoyée. Réglez le paiement pour l’activer.|أرسل الطلب. ادفع لتفعيلها.
+Choisir|اختيار
+🔒 Option payante|🔒 خيار مدفوع
+🔒 Modèles, couleurs et logo : option payante|🔒 القوالب والألوان والشعار: خيار مدفوع
+Demande envoyée|تم إرسال الطلب
+Offres et prix|الباقات والأسعار
+Prix par mois (TND)|السعر الشهري (دينار)
+Offre et permissions|الباقة والصلاحيات
+Offre et permissions 🔔|الباقة والصلاحيات 🔔
+Offre|الباقة
+Ajouter en plus|إضافة
+Retirer|سحب
+Appliquer|تطبيق
+Offre enregistrée|تم حفظ الباقة
+Permissions enregistrées|تم حفظ الصلاحيات
+Option non incluse dans votre offre|هذا الخيار ليس ضمن باقتك
+Application sur votre téléphone|التطبيق على هاتفك
 Installer l’application|تثبيت التطبيق
 Activer les notifications|تفعيل الإشعارات
 Sur iPhone : Partager, puis « Sur l’écran d’accueil », et ouvrez l’application avant d’activer les notifications.|على iPhone: مشاركة ثم «إضافة إلى الشاشة الرئيسية»، وافتح التطبيق قبل تفعيل الإشعارات.
@@ -142,7 +168,7 @@ const add=()=>{const b=document.createElement("button");b.textContent=lang==="ar
 add();if(lang!=="ar")return;
 document.documentElement.lang="ar";document.documentElement.dir="rtl";
 const M=new Map(D.split("\n").map(l=>l.split("|")));
-const R=[[/^Encore (\d+) visite\(s\) pour :$/,"بقيت $1 زيارة من أجل:"],[/^Essai gratuit : (\d+) jour\(s\) restants$/,"الفترة المجانية: بقي $1 يوما"],[/^Abonnement actif jusqu’au (.+)$/,"الاشتراك مفعل إلى $1"],[/^⚠️ Expire dans (\d+) jour\(s\)$/,"⚠️ ينتهي خلال $1 يوم"],[/^Clients \((\d+)\)$/,"الحرفاء ($1)"],[/^Clients absents depuis 30 jours \((\d+)\)$/,"غائبون منذ 30 يوما ($1)"],[/^Tous les commerces \((\d+)\)$/,"كل المحلات ($1)"],[/^Dernière visite : (.+)$/,"آخر زيارة: $1"],[/^(\d+\/\d+) · (\d+) visite\(s\) · dernière : (.+)$/,"$1 · $2 زيارة · آخرها: $3"],[/^Couleur (\d+) \((#\w+)\)$/,"لون $1 ($2)"],[/^Statut : (.+)$/,"الحالة: $1"],[/^Fin d’essai : (.+)$/,"نهاية التجربة: $1"],[/^Fin d’abonnement : (.+)$/,"نهاية الاشتراك: $1"],[/^Total payé : (.+) TND$/,"مجموع المدفوعات: $1 دينار"]];
+const R=[[/^(.+) : ([\d.]+) TND \/ mois$/,"$1: $2 دينار / الشهر"],[/^Encore (\d+) visite\(s\) pour :$/,"بقيت $1 زيارة من أجل:"],[/^Essai gratuit : (\d+) jour\(s\) restants$/,"الفترة المجانية: بقي $1 يوما"],[/^Abonnement actif jusqu’au (.+)$/,"الاشتراك مفعل إلى $1"],[/^⚠️ Expire dans (\d+) jour\(s\)$/,"⚠️ ينتهي خلال $1 يوم"],[/^Clients \((\d+)\)$/,"الحرفاء ($1)"],[/^Clients absents depuis 30 jours \((\d+)\)$/,"غائبون منذ 30 يوما ($1)"],[/^Tous les commerces \((\d+)\)$/,"كل المحلات ($1)"],[/^Dernière visite : (.+)$/,"آخر زيارة: $1"],[/^(\d+\/\d+) · (\d+) visite\(s\) · dernière : (.+)$/,"$1 · $2 زيارة · آخرها: $3"],[/^Couleur (\d+) \((#\w+)\)$/,"لون $1 ($2)"],[/^Statut : (.+)$/,"الحالة: $1"],[/^Fin d’essai : (.+)$/,"نهاية التجربة: $1"],[/^Fin d’abonnement : (.+)$/,"نهاية الاشتراك: $1"],[/^Total payé : (.+) TND$/,"مجموع المدفوعات: $1 دينار"]];
 const tr=s=>{const k=s.trim();if(!k)return s;let v=M.get(k)?.replace("jamais","أبدا");
  if(v===undefined){const i=k.indexOf(" · ");if(i>0&&M.has(k.slice(i+3)))v=(M.get(k.slice(0,i))||k.slice(0,i))+" · "+M.get(k.slice(i+3));
   else for(const [re,to] of R)if(re.test(k)){v=k.replace(re,to).replace("jamais","أبدا");break}}
