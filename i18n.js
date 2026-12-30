@@ -1,5 +1,16 @@
 (()=>{
-const D=`Rappels et notifications aux clients|التذكيرات والإشعارات للحرفاء
+const D=`QR code personnalisé (couleur et logo)|رمز QR خاص (لون وشعار)
+🔒 QR personnalisé : option payante|🔒 رمز QR الخاص: خيار مدفوع
+Mon commerce|محلي
+Enregistré|تم الحفظ
+Nom de l’offre|اسم الباقة
+Ajouter l’offre|إضافة الباقة
+Supprimer|حذف
+Design|التصميم
+➕ Nouvelle offre|➕ باقة جديدة
+Appuyez encore pour supprimer|اضغط مرة أخرى للحذف
+Offre supprimée|تم حذف الباقة
+Rappels et notifications aux clients|التذكيرات والإشعارات للحرفاء
 Modèles, couleurs et logo|القوالب والألوان والشعار
 Affiche QR à imprimer|ملصق QR للطباعة
 Mon offre|باقتي
